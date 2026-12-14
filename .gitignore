@@ -1,0 +1,33 @@
+# LaTeX / Build artifacts
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex*
+*.toc
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Simulação (arquivos temporários pesados)
+*.slxc
+slprj/
+*.asv
+
+# Ambiente e segredos
+.env
+*.env
+!*.env.example
+
+# SO e editores
+.DS_Store
+Thumbs.db
+*.tmp
+~$*.docx
+~$*.xlsx
