@@ -412,12 +412,11 @@ def build_document():
         "A pesquisa caracteriza-se por uma abordagem quantitativa, de natureza aplicada, combinando pesquisa "
         "bibliográfica, modelagem analítica em espaço de estados e simulação computacional comparativa. O "
         "lócus de pesquisa compreende os laboratórios de Sistemas de Energia e Eletrônica de Potência da "
-        "Unidade Acadêmica do Cabo de Santo Agostinho (UACSA/UFRPE). Por tratar-se de investigação centrada "
-        "em sistemas eletroeletrônicos de potência via modelagem e simulação, não há envolvimento de "
-        "participantes humanos. Como critérios de inclusão de escopo, adotam-se estações monofásicas de baixa "
-        "potência (3,3–7,4 kW, 220 Vrms / 60 Hz) conectadas à rede BT; excluem-se eletropostos ultrarrápidos "
-        "comerciais de alta potência, modelagem eletroquímica interna de células de lítio e plataformas de "
-        "faturamento em nuvem."
+        "Unidade Acadêmica do Cabo de Santo Agostinho (UACSA/UFRPE). Como critérios de inclusão do objeto de "
+        "estudo, adotam-se estações monofásicas de recarga fotovoltaica de baixa potência (3,3–7,4 kW, "
+        "220 Vrms / 60 Hz) conectadas à rede de distribuição em baixa tensão; como critérios de exclusão, "
+        "desconsideram-se eletropostos ultrarrápidos comerciais de alta potência, modelagem eletroquímica "
+        "interna de células de lítio e plataformas de faturamento em nuvem."
     )
     add_body_p(
         doc,
