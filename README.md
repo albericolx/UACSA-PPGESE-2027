@@ -3,6 +3,7 @@
 > Repositório de pesquisa, artefatos metodológicos e elaboração do Pré-Projeto de Pesquisa submetido ao **Processo Seletivo Extra 2027.1** do **Programa de Pós-Graduação em Engenharia de Sistemas de Energia (PPGESE)** — Unidade Acadêmica do Cabo de Santo Agostinho (**UACSA / UFRPE**).
 
 - **Candidato:** José Albérico Rocha da Silva
+- **Formação (Lattes):** Bacharel em Engenharia Elétrica (UFCG, 2000) e Bacharel em Administração (UFPB – Mamanguape, 2026)
 - **Área de Concentração:** Sistemas de Energia *(Energia e Sustentabilidade)*
 - **Linha de Pesquisa:** **L2 – Eficiência & Qualidade da Energia**
 - **Modalidade:** Projeto puramente acadêmico (sem vínculo empresarial)

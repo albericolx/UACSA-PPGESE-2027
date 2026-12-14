@@ -66,7 +66,7 @@ Cada célula apresenta uma proposta candidata (**Nome** · resumo técnico):
 | Motor | Decisão de Engenharia | O que mudou na proposta |
 | :--- | :--- | :--- |
 | **Juntar** | Integrar **A3 + B3 + C3** em um sistema unificado de três portas (FV + Bateria do VE + Rede Elétrica) sobre barramento CC comum. | O projeto ataca simultaneamente os dois pilares da **Linha L2**: **Eficiência Energética** (redução de estágios de conversão) e **Qualidade da Energia** (THD e fator de potência na rede). |
-| **Reescalar (Prudência Técnica)** | Ancorar a validação principal em **modelagem matemática rigorosa e simulação computacional detalhada** (em ambiente de eletrônica de potência definido junto ao orientador, como MATLAB/Simulink, PSIM ou PLECS), contemplando **discretização das malhas de controle** para avaliar a viabilidade de implementação em microcontroladores/DSPs — e deixando eventual validação experimental em bancada/escala reduzida como extensão condicionada à infraestrutura do laboratório da UACSA. | Garante **total coerência com a trajetória real do candidato** e máxima exequibilidade nos prazos do PPGESE (qualificação em até 12 meses; defesa em até 24 meses), sem prometer desenvolvimentos arriscados de hardware/firmware de alta complexidade como pré-requisito eliminatório. |
+| **Reescalar (Prudência e Inteligência Técnica)** | Ancorar a validação em **modelagem matemática rigorosa, simulação computacional detalhada** (em ambiente de eletrônica de potência definido junto ao orientador, como MATLAB/Simulink, PSIM ou PLECS) e **análise técnico-econômica de eficiência energética**, mantendo o escopo enxuto, inteligente e 100% exequível em 24 meses (com eventual discretização/prototipagem de controle como etapa complementar condicionada à infraestrutura do laboratório da UACSA). | Alinha perfeitamente o projeto ao perfil real do candidato (**Engenheiro Eletricista pela UFCG** com formação complementar em **Administração pela UFPB**), unindo rigor elétrico-energético a uma visão clara de viabilidade e exequibilidade nos prazos do PPGESE (qualificação em 12 meses; defesa em 24 meses). |
 | **Restringir** | Delimitar o estudo a uma **estação de recarga de baixa potência (escala residencial/institucional, ex.: 3,3 kW a 7,4 kW)**, operando em modos bem definidos (FV→VE, FV+Rede→VE, FV→Rede e opcionalmente VE→Rede/V2G). | Mantém a complexidade controlada e foca o esforço científico na modelagem, na coordenação das malhas de controle e na análise quantitativa comparativa de eficiência e qualidade da energia. |
 
 ---
@@ -85,8 +85,10 @@ Cada célula apresenta uma proposta candidata (**Nome** · resumo técnico):
 - Modelagem eletroquímica detalhada de degradação interna de células de lítio (utiliza-se modelo elétrico equivalente consolidado na literatura).
 - Aplicativos móveis, sistemas de faturamento ou plataformas em nuvem.
 
-### Título Provisório Refinado (Revisado)
+### Título Provisório (Sujeito a Refinamento após Mapeamento de Gaps na Fase 2 — `cmp.md`)
 > **Modelagem e Estratégia de Controle de um Sistema de Conversão Fotovoltaico em Barramento CC Comum para Recarga de Veículos Elétricos com Foco em Eficiência e Qualidade da Energia**
 
-### Questão de Pesquisa (Revisada — Explícita e Falseável — Seção I do Anexo III)
+### Questão de Pesquisa Preliminar (A ser Calibrada pelos Gaps Auditados em `cmp.md`)
 > *"Em que medida uma arquitetura de conversão multiporta em barramento CC comum, associada a uma estratégia de controle coordenado dos estágios de potência, é capaz de elevar a eficiência global da recarga fotovoltaica de veículos elétricos e manter os indicadores de qualidade da energia na interface com a rede elétrica dentro dos limites normativos (IEEE 519 e PRODIST Módulo 8), sob condições dinâmicas de variação de irradiância e demanda de carga, em comparação à arquitetura convencional de acoplamento CA?"*
+
+> **Nota Metodológica:** Conforme a estratégia iterativa do projeto, tanto o título definitivo quanto a questão de pesquisa e os objetivos serão consolidados após a auditoria do estado da arte e identificação objetiva das lacunas (*gaps*) na Fase 2 (`artefatos/cmp.md`), garantindo uma proposta enxuta, inovadora, coerente com a Linha L2 e plenamente exequível em 24 meses.
