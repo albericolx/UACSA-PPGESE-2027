@@ -37,5 +37,5 @@ Mestrado UACSA PPGESE/
 - [x] **Fase 1:** Estruturação do repositório e elaboração de `artefatos/brw.md`
 - [x] **Fase 2:** Pesquisa do estado da arte (artigos auditados com DOI) e elaboração de `artefatos/cmp.md`
 - [x] **Fase 3:** Definição de topologia, estratégia de controle e diagrama em `artefatos/tec_arquitetura.md`
-- [ ] **Fase 4:** Protocolo experimental e métricas em `artefatos/exp.md`
+- [x] **Fase 4:** Protocolo experimental e métricas em `artefatos/exp.md`
 - [ ] **Fase 5:** Redação e formatação final do Pré-Projeto (Anexo III — máx. 8 páginas, ABNT numérica)
