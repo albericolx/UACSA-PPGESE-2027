@@ -17,7 +17,7 @@
 2. **Fase 2 — Estado da Arte e Lacuna Científica (`artefatos/cmp.md`)**
    - Levantamento de artigos recentes e auditados (IEEE / periódicos Qualis A1–B2 em Engenharias IV) e soluções comerciais; matriz comparativa por eixos de eficiência, qualidade de energia e controle embarcado; definição da contribuição original.
 3. **Fase 3 — Base Tecnológica e Arquitetura (`artefatos/tec_arquitetura.md`)**
-   - Detalhamento da topologia de conversão multiporta em barramento CC comum, malhas de controle digital, diagrama de blocos oficial (Mermaid + figura para o Anexo III) e estratégia de validação (simulação + controle embarcado).
+   - Detalhamento da topologia de conversão multiporta em barramento CC comum, malhas de controle coordenado, diagrama de blocos oficial (Mermaid + figura para o Anexo III) e estratégia de validação computacional (com avaliação progressiva de discretização/implementação digital sob orientação).
 4. **Fase 4 — Protocolo Experimental e Métricas (`artefatos/exp.md`)**
    - Definição dos cenários de teste (variação de irradiância, perfis de carga do VE, distúrbios na rede), indicadores quantitativos ($\eta$, THD, FP, erro MPPT, tempo de acomodação) e cronograma detalhado de 24 meses (qualificação em até 12 meses).
 5. **Fase 5 — Redação e Formatação Oficial (`pre_projeto/`)**

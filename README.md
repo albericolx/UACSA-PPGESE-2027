@@ -3,7 +3,6 @@
 > Repositório de pesquisa, artefatos metodológicos e elaboração do Pré-Projeto de Pesquisa submetido ao **Processo Seletivo Extra 2027.1** do **Programa de Pós-Graduação em Engenharia de Sistemas de Energia (PPGESE)** — Unidade Acadêmica do Cabo de Santo Agostinho (**UACSA / UFRPE**).
 
 - **Candidato:** José Albérico Rocha da Silva
-- **Formação Base:** Licenciatura em Computação — UFRPE (com experiência prática em Sistemas Embarcados / ESP32)
 - **Área de Concentração:** Sistemas de Energia *(Energia e Sustentabilidade)*
 - **Linha de Pesquisa:** **L2 – Eficiência & Qualidade da Energia**
 - **Modalidade:** Projeto puramente acadêmico (sem vínculo empresarial)
@@ -36,6 +35,6 @@ Mestrado UACSA PPGESE/
 - [x] **Análise do Edital PPGESE-UFRPE (2027.1 Extra)** e enquadramento na Linha L2
 - [x] **Fase 1:** Estruturação do repositório e elaboração de `artefatos/brw.md`
 - [ ] **Fase 2:** Pesquisa do estado da arte (artigos auditados com DOI) e elaboração de `artefatos/cmp.md`
-- [ ] **Fase 3:** Definição de topologia, controle embarcado e diagrama em `artefatos/tec_arquitetura.md`
+- [ ] **Fase 3:** Definição de topologia, estratégia de controle e diagrama em `artefatos/tec_arquitetura.md`
 - [ ] **Fase 4:** Protocolo experimental e métricas em `artefatos/exp.md`
 - [ ] **Fase 5:** Redação e formatação final do Pré-Projeto (Anexo III — máx. 8 páginas, ABNT numérica)
