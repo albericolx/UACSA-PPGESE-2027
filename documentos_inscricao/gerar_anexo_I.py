@@ -2,8 +2,11 @@
 """
 Gerador do ANEXO I – TABELA DE PONTUAÇÃO (AVALIAÇÃO DE CURRÍCULO LATTES)
 Edital de Seleção PPGESE-UFRPE (2027.1 Extra)
-Preenche apenas os itens compatíveis extraídos da ficha anterior (PPGEE/UFPB),
-mantendo o documento totalmente editável em .docx.
+Dados confirmados pelo candidato:
+- Monitoria em Física Experimental II (Eletrotécnica): 10 meses (2 semestres letivos) = 1,00 pt
+- Curso Técnico em Redes de Computadores (1.500 h >= 1.000 h) = 0,50 pt
+- Experiência profissional em Engenharia (> 25 anos; teto 5 anos) = 2,50 pts
+Total = 4,00 pontos.
 """
 
 import os
@@ -93,8 +96,8 @@ def build_anexo_i():
         [
             "Participação em PET/Monitoria em disciplinas afins ao programa*",
             "0,5 por semestre\n(Máximo 3 pontos)",
-            "0 [Verificar Fl. 11]*",
-            "0,00"
+            "2 semestres\n(Monitoria em Física Experimental II – Eletrotécnica; 10 meses letivos)",
+            "1,00"
         ],
         [
             "Curso de especialização lato sensu em temas afins ao programa*",
@@ -105,7 +108,7 @@ def build_anexo_i():
         [
             "Curso técnico com carga horária igual ou superior a 1000 h em temas afins ao programa*",
             "0,5 por curso\n(Máximo 0,5 ponto)",
-            "1 curso\n(Téc. Redes de Computadores — confirmar CH >= 1000 h)",
+            "1 curso\n(Técnico em Redes de Computadores — 1.500 h, concluído)",
             "0,50"
         ],
         [
@@ -156,7 +159,7 @@ def build_anexo_i():
     table.alignment = WD_TABLE_ALIGNMENT.CENTER
     set_table_borders(table)
 
-    col_widths = [Cm(8.7), Cm(3.1), Cm(3.4), Cm(1.8)]
+    col_widths = [Cm(8.5), Cm(3.0), Cm(3.7), Cm(1.8)]
 
     for r_idx, row_vals in enumerate(rows_data):
         row = table.rows[r_idx]
@@ -176,7 +179,7 @@ def build_anexo_i():
                 set_cell_shading(cell, "1E3A8A")
                 run.bold = True
                 run.font.color.rgb = RGBColor(255, 255, 255)
-            elif r_idx in (4, 11):
+            elif r_idx in (2, 4, 11):
                 set_cell_shading(cell, "EFF6FF")
                 if c_idx == 3:
                     run.bold = True
@@ -200,7 +203,7 @@ def build_anexo_i():
     p_val.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p_val.paragraph_format.space_before = Pt(3)
     p_val.paragraph_format.space_after = Pt(3)
-    r_val = p_val.add_run("3,00")
+    r_val = p_val.add_run("4,00")
     r_val.font.name = "Arial"
     r_val.font.size = Pt(9.5)
     r_val.bold = True
@@ -214,26 +217,15 @@ def build_anexo_i():
         "pesquisa do PPGESE-UFRPE, mas também consideram a interdisciplinaridade envolvida na investigação das relações "
         "a temática de sistemas de energia e também são considerados temas afins estudos que possuam aplicação, direta "
         "ou indireta com PPGESE-UFRPE.",
-        align=WD_ALIGN_PARAGRAPH.JUSTIFY, size=8.5, space_before=6, space_after=8, line_spacing=1.12
+        align=WD_ALIGN_PARAGRAPH.JUSTIFY, size=8.5, space_before=6, space_after=14, line_spacing=1.12
     )
 
-    # Notas de conferência para o candidato (editáveis / removíveis antes do envio)
-    add_p(doc, "NOTAS DE CONFERÊNCIA PARA O CANDIDATO (REMOVER ANTES DO ENVIO FINAL, SE DESEJAR):", bold=True, size=8.8, space_before=2, space_after=2)
-    notas = [
-        "1. Atividade Extracurricular (Fl. 11 da ficha UFPB — 3,20 pts): corresponde a 8 meses em atividade de 0,4 pt/mês (Monitoria/Tutoria/Extensão). No PPGESE-UFRPE, pontua apenas PET ou Monitoria em disciplina afim (0,5 pt/semestre). Se o comprovante for de Monitoria, atualize a linha 2 para 1 ou 2 semestres (+0,50 ou +1,00 pt); se for Extensão/Tutoria, mantenha 0,00.",
-        "2. Curso Técnico em Redes de Computadores: confirme no diploma/histórico que a carga horária é igual ou superior a 1000 h (exigência expressa do Anexo I). Cursos de aperfeiçoamento (>= 40 h) não pontuam neste edital e foram excluídos.",
-        "3. Sem corte temporal de produção: diferentemente da UFPB (2024–2026), o PPGESE-UFRPE não restringe o ano de publicação de artigos, congressos, apresentações ou premiações. Caso possua comprovantes anteriores a 2024 cadastrados no Lattes, adicione-os.",
-        "4. Histórico Escolar (NH): avaliado separadamente na fórmula NF = 0,25*NH + 0,25*NCV + 0,50*NP (não integra o Anexo I). Verifique no histórico da UFCG se o CRE oficial é 7,53 ou 7,75.",
-    ]
-    for n in notas:
-        add_p(doc, n, align=WD_ALIGN_PARAGRAPH.JUSTIFY, size=8.3, space_after=2, line_spacing=1.10)
-
-    # Assinatura
-    add_p(doc, "____________________________________________________", align=WD_ALIGN_PARAGRAPH.CENTER, size=10, space_before=14, space_after=1)
+    # Assinatura (documento limpo e pronto para submissão)
+    add_p(doc, "____________________________________________________", align=WD_ALIGN_PARAGRAPH.CENTER, size=10, space_before=10, space_after=1)
     add_p(doc, "JOSÉ ALBÉRICO ROCHA DA SILVA — Candidato", align=WD_ALIGN_PARAGRAPH.CENTER, bold=True, size=9.5, space_after=0)
 
     doc.save(DOCX_PATH)
-    print(f"[OK] Anexo I editável salvo em: {DOCX_PATH}")
+    print(f"[OK] Anexo I atualizado (4,00 pts) salvo em: {DOCX_PATH}")
 
 
 if __name__ == "__main__":
