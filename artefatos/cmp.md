@@ -13,13 +13,13 @@
 3. **Fronius Symo + Wattpilot (Acoplamento CA Inteligente):** Solução amplamente difundida em baixa potência (residencial/institucional) que coordena o excedente fotovoltaico para recarga de VEs via barramento CA (exigindo conversão CC→CA no inversor FV e nova conversão CA→CC no carregador).
 
 ### B. Artigos Científicos Revisados por Pares (IEEE — DOIs Verificados)
-1. **Bhattacharjee, A. K.; Kutkut, N.; Batarseh, I. (2019).** *Review of Multiport Converters.* **IEEE Transactions on Power Electronics**, v. 34, n. 2, p. 1431–1445. DOI: `10.1109/TPEL.2018.2858547`.
+1. **Bhattacharjee, A. K.; Kutkut, N. H.; Batarseh, I. E. (2019).** *Review of Multiport Converters for Solar and Energy Storage Integration.* **IEEE Transactions on Power Electronics**, v. 34, n. 2, p. 1431–1445. DOI: `10.1109/TPEL.2018.2830788`.
    - *Contribuição:* Taxonomia de conversores multiporta (isolados e não isolados) integrando FV, armazenamento e barramento CC para redução de estágios de conversão.
-2. **Varzaneh, M. G. et al. (2021).** *Single-Stage Multi-Port Inverters/Converters.* **IEEE Transactions on Power Electronics**, v. 36, n. 7, p. 7769–7782. DOI: `10.1109/TPEL.2020.3043372`.
+2. **Varzaneh, M. G. et al. (2021).** *A Single-Stage Multi-Port Buck-Boost Inverter.* **IEEE Transactions on Power Electronics**, v. 36, n. 7, p. 7769–7782. DOI: `10.1109/TPEL.2020.3042338`.
    - *Contribuição:* Topologias multiporta compartilhando barramento/rede de impedância para reduzir contagem de componentes entre FV, armazenamento e rede.
 3. **Safayatullah, M. et al. (2022).** *A Comprehensive Review of Power Converter Topologies and Control Methods for Electric Vehicle Fast Charging Applications.* **IEEE Access**, v. 10, p. 40753–40793. DOI: `10.1109/ACCESS.2022.3166935`.
    - *Contribuição:* Revisão abrangente de topologias de recarga de VEs, arquiteturas multiporta e estratégias de controle bidirecional conectadas à rede.
-4. **Tirunagari, S.; Gu, M.; Meegahapola, L. (2022).** *Smart Charging and Energy Management Architectures.* **IEEE Access**, v. 10, p. 114657–114672. DOI: `10.1109/ACCESS.2022.3217983`.
+4. **Tirunagari, S.; Gu, M.; Meegahapola, L. (2022).** *Reaping the Benefits of Smart Electric Vehicle Charging and Vehicle-to-Grid Technologies: Regulatory, Policy and Technical Aspects.* **IEEE Access**, v. 10, p. 114657–114672. DOI: `10.1109/ACCESS.2022.3217525`.
    - *Contribuição:* Estruturas de gestão energética integrando recarga inteligente de VEs, V2G e geração renovável com barramento CC flexível.
 5. **Meikap, S.; Das, D.; Kumar, C.; Buticchi, G. (2022).** *A Multi-Port Converter System for Grid Tied Electric Vehicle Charging Station.* **IEEE PEDG 2022**. DOI: `10.1109/pedg54999.2022.9923228`.
    - *Contribuição:* Sistema conversor multiporta isolado conectando geração FV, armazenamento, VE e rede elétrica.
