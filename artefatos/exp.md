@@ -57,26 +57,24 @@ A pesquisa adota **abordagem quantitativa**, combinando pesquisa bibliográfica,
 - **Ambiental:** Ampliação do aproveitamento direto de energia solar limpa para mobilidade elétrica, reduzindo perdas elétricas e emissões indiretas de gases de efeito estufa ($\text{CO}_2$).
 - **Social:** Contribuição para a democratização de soluções eficientes e acessíveis de recarga fotovoltaica de veículos elétricos em regiões de alta irradiação solar como Pernambuco e o Nordeste brasileiro, mitigando impactos na rede pública de distribuição.
 
-### Produtos Acadêmicos Previstos
+### Produtos Acadêmicos Previstos (Revisados com Prudência)
 1. **Dissertação de Mestrado** defendida no PPGESE-UFRPE (até o 24º mês).
-2. **1 trabalho completo em anais de congresso nacional ou internacional** da área de Engenharia Elétrica / Eletrônica de Potência (ex.: *COBEP – Congresso Brasileiro de Eletrônica de Potência* ou *CBA – Congresso Brasileiro de Automática*), previsto a partir da qualificação.
-3. **1 artigo científico submetido a periódico indexado (Qualis A1–B2 em Engenharias IV)** (ex.: *IEEE Access*, *Energies* ou *Revista Eletrônica de Potência – SOBRAEP*), consolidando os resultados finais da dissertação.
-4. **Repositório aberto de modelos e scripts de simulação (MATLAB/Simulink)** documentados para reprodutibilidade científica no PPGESE/UACSA.
+2. **Submissão de ao menos um artigo científico a periódico indexado** da área de Engenharias IV (a ser definido em conjunto com o orientador).
+3. **Repositório aberto de modelos e scripts de simulação (MATLAB/Simulink)** documentados para reprodutibilidade científica no PPGESE/UACSA.
 
 ---
 
-## 4 · Cronograma de Execução em Tabela (Seção VI do Anexo III — 24 Meses)
+## 4 · Cronograma de Execução em Tabela (Seção VI do Anexo III — 24 Meses com Margem de Segurança)
 
-> Respeita rigorosamente os prazos obrigatórios do Edital: **(i) Qualificação em até 12 meses** e **(ii) Defesa do Mestrado em até 24 meses**.
+> Respeita rigorosamente os prazos obrigatórios do Edital: **(i) Qualificação em até 12 meses** e **(ii) Defesa do Mestrado em até 24 meses**, incorporando folga para ajustes pós-qualificação e 6 meses finais dedicados à consolidação e defesa.
 
 | Meta / Etapa do Projeto | T1 (M1–3) | T2 (M4–6) | T3 (M7–9) | T4 (M10–12) | T5 (M13–15) | T6 (M16–18) | T7 (M19–21) | T8 (M22–24) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **M1.** Créditos em disciplinas do PPGESE e revisão sistemática da literatura | X | X | X | | | | | |
-| **M2.** Capacitação em MATLAB/Simulink (Simscape Electrical) e definição de parâmetros | X | X | | | | | | |
-| **M3.** Modelagem matemática e simulação dos conversores (Barramento CC e *Baseline* CA) | | X | X | | | | | |
-| **M4.** Projeto e sintonia do controle coordenado multimodo (MPPT, CC/CV, SOGI-PLL + PR) | | | X | X | | | | |
+| **M2.** Capacitação em MATLAB/Simulink e definição de parâmetros | X | X | | | | | | |
+| **M3.** Modelagem dos conversores (Barramento CC e *Baseline* CA) | | X | X | | | | | |
+| **M4.** Projeto e sintonia do controle coordenado (3 modos essenciais) | | | X | X | | | | |
 | **M5.** Redação do texto e **Exame de Qualificação (até 12 meses)** | | | | **X** | | | | |
-| **M6.** Simulações dinâmicas completas (E1–E3: Nordeste, IEEE 519-2022 e PRODIST Mód. 8) | | | | | X | X | | |
-| **M7.** Discretização das malhas (domínio $z$) e análise técnico-econômica (E4) | | | | | | X | X | |
-| **M8.** Submissão de artigos científicos (congresso e periódico Qualis A1–B2) | | | | | X | | X | X |
-| **M9.** Redação final, revisão e **Defesa da Dissertação de Mestrado (até 24 meses)** | | | | | | | X | **X** |
+| **M6.** Ajustes pós-qualificação (margem de contingência) e simulações completas (E1–E3) | | | | | X | X | | |
+| **M7.** Consolidação de resultados e submissão de artigo científico | | | | | | X | X | |
+| **M8.** Redação final, revisão e **Defesa da Dissertação de Mestrado (até 24 meses)** | | | | | | | X | **X** |

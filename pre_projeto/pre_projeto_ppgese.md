@@ -8,15 +8,17 @@
 
 ---
 
-## RESUMO (128 palavras)
+## RESUMO (131 palavras)
 
-A expansão dos veículos elétricos (VEs) impõe desafios de eficiência e qualidade da energia às redes de distribuição. Embora o Nordeste brasileiro apresente elevada irradiação solar, estações de recarga fotovoltaicas convencionais operam em acoplamento CA, acumulando perdas por dupla conversão (CC–CA–CC) e dificultando o controle harmônico. Este pré-projeto, vinculado à Linha de Pesquisa Eficiência & Qualidade da Energia do PPGESE-UFRPE, propõe a modelagem, o controle coordenado multimodo e a análise técnico-energética de uma arquitetura de conversão fotovoltaica em barramento CC comum de baixa potência (3,3–7,4 kW) para recarga de VEs conectada à rede elétrica. Mediante simulações quantitativas em MATLAB/Simulink sob perfis de irradiância de Pernambuco, avaliam-se ganhos de eficiência frente ao acoplamento CA, conformidade normativa (IEEE Std 519-2022 e PRODIST Módulo 8), discretização das malhas e viabilidade técnico-econômica.
+A expansão dos veículos elétricos (VEs) impõe desafios de eficiência e qualidade da energia às redes de distribuição. Embora o Nordeste brasileiro apresente elevada irradiação solar, estações de recarga fotovoltaicas convencionais de baixa potência operam em acoplamento CA, acumulando perdas por dupla conversão (CC–CA–CC) e dificultando o controle harmônico. Este pré-projeto, vinculado à Linha de Pesquisa Eficiência & Qualidade da Energia do PPGESE-UFRPE, propõe a modelagem, o controle coordenado em três modos operacionais e a análise técnico-energética de uma arquitetura de conversão fotovoltaica em barramento CC comum (3,3–7,4 kW) para recarga de VEs conectada à rede elétrica. Mediante simulações quantitativas em MATLAB/Simulink sob perfis de irradiância de Pernambuco, avaliam-se ganhos de eficiência frente ao acoplamento CA, conformidade normativa (IEEE Std 519-2022 e PRODIST Módulo 8) e estimativa simplificada de energia poupada.
 
 ---
 
-## I. IDENTIFICAÇÃO E CARACTERIZAÇÃO DO PROBLEMA (JUSTIFICATIVA)
+## DOCUMENTO OFICIAL (ANEXO III)
 
-Consulte o documento oficial formatado no padrão do Anexo III: `Pre_Projeto_PPGESE_UFRPE_2027.docx` / `Pre_Projeto_PPGESE_UFRPE_2027.pdf`.
+Consulte os arquivos formatados no padrão oficial do Edital (até 8 páginas, Arial 12, ABNT numérica):
+- `Pre_Projeto_PPGESE_UFRPE_2027.docx`
+- `Pre_Projeto_PPGESE_UFRPE_2027.pdf`
 
 ## VII. REFERÊNCIAS (ABNT — Formato Numérico)
 

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 Gerador oficial do Pré-Projeto de Pesquisa — PPGESE/UFRPE (Edital 2027.1 Extra)
-Segue rigorosamente as especificações do ANEXO III:
+Versão revisada (Opção 1 — Enxugamento Inteligente e Prudente):
 - Até 8 páginas (incluindo folha de rosto, figura, tabela e referências)
 - Resumo em parágrafo único com no máximo 150 palavras
 - Fonte: Arial 12 | Margens: sup/esq 3 cm, inf/dir 2 cm
@@ -19,8 +19,8 @@ from docx import Document
 from docx.shared import Cm, Pt, RGBColor
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.enum.table import WD_TABLE_ALIGNMENT, WD_ALIGN_VERTICAL
-from docx.oxml import OxmlElement, parse_xml
-from docx.oxml.ns import nsdecls, qn
+from docx.oxml import parse_xml
+from docx.oxml.ns import nsdecls
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 FIG_PATH = os.path.join(BASE_DIR, "fig_arquitetura.png")
@@ -29,7 +29,7 @@ MD_PATH = os.path.join(BASE_DIR, "pre_projeto_ppgese.md")
 
 
 def gerar_figura_arquitetura(output_path: str) -> None:
-    """Gera diagrama de blocos limpo da arquitetura proposta em alta resolução."""
+    """Gera diagrama de blocos limpo da arquitetura proposta (3 modos essenciais) em 300 DPI."""
     fig, ax = plt.subplots(figsize=(10.5, 4.6), dpi=300)
     ax.set_xlim(0, 10.5)
     ax.set_ylim(0, 4.6)
@@ -53,7 +53,6 @@ def gerar_figura_arquitetura(output_path: str) -> None:
             fontfamily="Arial", color="#334155"
         )
 
-    # Cores sóbrias (estilo IEEE)
     c_pv_fc, c_pv_ec = "#FEF9C3", "#CA8A04"
     c_conv_fc, c_conv_ec = "#E0F2FE", "#0369A1"
     c_bus_fc, c_bus_ec = "#1E3A8A", "#0F172A"
@@ -62,14 +61,14 @@ def gerar_figura_arquitetura(output_path: str) -> None:
     c_ctrl_fc, c_ctrl_ec = "#EDE9FE", "#6D28D9"
 
     # Fontes / Cargas (Esquerda)
-    draw_box(0.2, 3.25, 2.0, 1.0, "Arranjo Fotovoltaico", "200–300 V MPP\n(Perfis Nordeste/PE)", c_pv_fc, c_pv_ec)
-    draw_box(0.2, 1.85, 2.0, 1.0, "Bateria do VE", "250–350 V CC\n(Modos G2V / V2G)", c_ev_fc, c_ev_ec)
+    draw_box(0.2, 3.25, 2.0, 1.0, "Arranjo Fotovoltaico", "200–300 V MPP\n(Perfis Pernambuco)", c_pv_fc, c_pv_ec)
+    draw_box(0.2, 1.85, 2.0, 1.0, "Bateria do VE", "250–350 V CC\n(Recarga G2V)", c_ev_fc, c_ev_ec)
 
-    # Conversores Porta 1 e Porta 2 (Centro-Esquerda)
-    draw_box(2.75, 3.25, 2.15, 1.0, "Porta 1: CC–CC Boost", "Unidirecional\nMPPT IncCond Adaptativo", c_conv_fc, c_conv_ec)
-    draw_box(2.75, 1.85, 2.15, 1.0, "Porta 2: CC–CC Bidir.", "Half-Bridge Buck-Boost\nControle Cascata CC/CV", c_conv_fc, c_conv_ec)
+    # Conversores Porta 1 e Porta 2
+    draw_box(2.75, 3.25, 2.15, 1.0, "Porta 1: CC–CC Boost", "Unidirecional\nMPPT (IncCond / P&O)", c_conv_fc, c_conv_ec)
+    draw_box(2.75, 1.85, 2.15, 1.0, "Porta 2: CC–CC Buck-Boost", "Estágio de Recarga\nControle Cascata CC/CV", c_conv_fc, c_conv_ec)
 
-    # Barramento CC Comum (Vertical Central)
+    # Barramento CC Comum
     bus = patches.FancyBboxPatch(
         (5.4, 1.75), 0.72, 2.6,
         boxstyle="round,pad=0.04,rounding_size=0.08",
@@ -89,8 +88,8 @@ def gerar_figura_arquitetura(output_path: str) -> None:
     # Camada de Supervisão e Controle (Base)
     draw_box(
         1.75, 0.25, 7.2, 0.95,
-        "Camada de Controle Coordenado Multimodo (MATLAB/Simulink · Discretização Domínio z)",
-        "Modos: M1 (FV→VE) | M2 (FV+Rede→VE) | M3 (FV→VE+Rede) | M4 (VE→Rede/V2G)  •  SOGI-PLL + PI (Vdc) + PR (3ª, 5ª, 7ª harm.)",
+        "Camada de Controle Coordenado Multimodo (MATLAB/Simulink)",
+        "Modos: M1 (FV→VE) | M2 (FV+Rede→VE) | M3 (FV→VE+Rede)  •  MPPT + CC/CV + PLL + Controle de Corrente/Vdc",
         c_ctrl_fc, c_ctrl_ec, title_color="#4C1D95"
     )
 
@@ -101,9 +100,11 @@ def gerar_figura_arquitetura(output_path: str) -> None:
     ax.annotate("", xy=(2.70, 3.75), xytext=(2.25, 3.75), arrowprops=arrow_uni)
     ax.annotate("", xy=(5.35, 3.75), xytext=(4.95, 3.75), arrowprops=arrow_uni)
 
-    ax.annotate("", xy=(2.70, 2.35), xytext=(2.25, 2.35), arrowprops=arrow_bi)
-    ax.annotate("", xy=(5.35, 2.35), xytext=(4.95, 2.35), arrowprops=arrow_bi)
+    # Fluxo Barramento -> Porta 2 -> Bateria VE (G2V)
+    ax.annotate("", xy=(4.95, 2.35), xytext=(5.35, 2.35), arrowprops=arrow_uni)
+    ax.annotate("", xy=(2.25, 2.35), xytext=(2.70, 2.35), arrowprops=arrow_uni)
 
+    # Fluxo Bidirecional Barramento <-> Porta 3 <-> Rede
     ax.annotate("", xy=(6.60, 3.05), xytext=(6.16, 3.05), arrowprops=arrow_bi)
     ax.annotate("", xy=(9.00, 3.05), xytext=(8.65, 3.05), arrowprops=arrow_bi)
 
@@ -112,7 +113,6 @@ def gerar_figura_arquitetura(output_path: str) -> None:
     ax.annotate("", xy=(3.82, 1.80), xytext=(3.82, 1.25), arrowprops=ctrl_arrow)
     ax.annotate("", xy=(7.62, 2.50), xytext=(7.62, 1.25), arrowprops=ctrl_arrow)
     ax.annotate("", xy=(5.76, 1.70), xytext=(5.76, 1.25), arrowprops=dict(arrowstyle="<|-", color="#6D28D9", lw=1.2, ls="--", mutation_scale=10))
-    # Linha lateral para Porta 1
     ax.plot([2.55, 2.55, 2.72], [1.25, 3.45, 3.45], color="#6D28D9", lw=1.2, ls="--")
     ax.annotate("", xy=(2.73, 3.45), xytext=(2.60, 3.45), arrowprops=ctrl_arrow)
 
@@ -204,14 +204,14 @@ def build_document():
     RESUMO = (
         "A expansão dos veículos elétricos (VEs) impõe desafios de eficiência e qualidade da energia às redes "
         "de distribuição. Embora o Nordeste brasileiro apresente elevada irradiação solar, estações de recarga "
-        "fotovoltaicas convencionais operam em acoplamento CA, acumulando perdas por dupla conversão (CC–CA–CC) "
-        "e dificultando o controle harmônico. Este pré-projeto, vinculado à Linha de Pesquisa Eficiência & "
-        "Qualidade da Energia do PPGESE-UFRPE, propõe a modelagem, o controle coordenado multimodo e a análise "
-        "técnico-energética de uma arquitetura de conversão fotovoltaica em barramento CC comum de baixa "
-        "potência (3,3–7,4 kW) para recarga de VEs conectada à rede elétrica. Mediante simulações quantitativas "
-        "em MATLAB/Simulink sob perfis de irradiância de Pernambuco, avaliam-se ganhos de eficiência frente ao "
-        "acoplamento CA, conformidade normativa (IEEE Std 519-2022 e PRODIST Módulo 8), discretização das "
-        "malhas e viabilidade técnico-econômica."
+        "fotovoltaicas convencionais de baixa potência operam em acoplamento CA, acumulando perdas por dupla "
+        "conversão (CC–CA–CC) e dificultando o controle harmônico. Este pré-projeto, vinculado à Linha de "
+        "Pesquisa Eficiência & Qualidade da Energia do PPGESE-UFRPE, propõe a modelagem, o controle coordenado "
+        "em três modos operacionais e a análise técnico-energética de uma arquitetura de conversão fotovoltaica "
+        "em barramento CC comum (3,3–7,4 kW) para recarga de VEs conectada à rede elétrica. Mediante simulações "
+        "quantitativas em MATLAB/Simulink sob perfis de irradiância de Pernambuco, avaliam-se ganhos de "
+        "eficiência frente ao acoplamento CA, conformidade normativa (IEEE Std 519-2022 e PRODIST Módulo 8) "
+        "e estimativa simplificada de energia poupada."
     )
 
     palavras_resumo = len(RESUMO.split())
@@ -229,7 +229,6 @@ def build_document():
         section.bottom_margin = Cm(2.0)
         section.right_margin = Cm(2.0)
 
-    # Estilo Normal padrão
     normal = doc.styles["Normal"]
     normal.font.name = "Arial"
     normal.font.size = Pt(12)
@@ -254,7 +253,6 @@ def build_document():
         bold=True, space_after=36, line_spacing=1.5
     )
 
-    # Bloco de submissão recuado à direita (como no Anexo III)
     p_sub = doc.add_paragraph()
     p_sub.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
     pf = p_sub.paragraph_format
@@ -272,7 +270,6 @@ def build_document():
     r_sub.font.name = "Arial"
     r_sub.font.size = Pt(12)
 
-    # Área e Linha de Pesquisa (alinhadas ao bloco central/direito conforme Anexo III)
     area_lines = [
         "Área: Sistemas de Energia",
         "Linha de pesquisa:",
@@ -339,10 +336,10 @@ def build_document():
         doc,
         "Questão de Pesquisa: ",
         "Em que medida uma arquitetura de conversão fotovoltaica em barramento CC comum de baixa potência "
-        "(3,3–7,4 kW), operada por uma estratégia de controle coordenado multimodo, supera a arquitetura "
-        "convencional de acoplamento CA em eficiência global de recarga de veículos elétricos e viabilidade "
-        "técnico-energética, mantendo os indicadores de qualidade da energia no ponto de acoplamento comum "
-        "dentro dos limites da norma IEEE Std 519-2022 e do PRODIST Módulo 8 sob variações dinâmicas de "
+        "(3,3–7,4 kW), operada por uma estratégia de controle coordenado em três modos operacionais, supera a "
+        "arquitetura convencional de acoplamento CA em eficiência global de recarga de veículos elétricos e "
+        "desempenho técnico-energético, mantendo os indicadores de qualidade da energia no ponto de acoplamento "
+        "comum dentro dos limites da norma IEEE Std 519-2022 e do PRODIST Módulo 8 sob variações dinâmicas de "
         "irradiância e demanda?"
     )
 
@@ -357,8 +354,7 @@ def build_document():
         "CC intermediário reduz perdas acumuladas e favorece o gerenciamento centralizado do fluxo de potência. "
         "De forma complementar, Varzaneh et al. [7] investigam topologias multiporta voltadas à redução da "
         "contagem de componentes entre módulos FV, baterias e a rede elétrica, enquanto Safayatullah et al. [1] "
-        "consolidam uma revisão abrangente sobre conversores e métodos de controle para recarga de VEs com "
-        "capacidade bidirecional Grid-to-Vehicle (G2V) e Vehicle-to-Grid (V2G)."
+        "consolidam uma revisão abrangente sobre conversores e métodos de controle para recarga de VEs."
     )
     add_body_p(
         doc,
@@ -367,9 +363,9 @@ def build_document():
         "e recarga inteligente de VEs. Estudos recentes avançaram em topologias específicas: Meikap et al. [4] "
         "propuseram um conversor multiporta isolado para estações de recarga conectadas à rede; Kougioulis et "
         "al. [8] desenvolveram um conversor CC–CC multiporta isolado para carregadores embarcados (on-board); "
-        "e Lukianov et al. [9] apresentaram arquiteturas multiporta escaláveis para recarga bidirecional em "
-        "redes CC. Por outro lado, Abuelrub et al. [10] analisaram a viabilidade técnica da inserção de VEs "
-        "em microrredes com geração solar, evidenciando restrições operacionais na rede de suprimento."
+        "e Lukianov et al. [9] apresentaram arquiteturas multiporta escaláveis para recarga em redes CC. Por "
+        "outro lado, Abuelrub et al. [10] analisaram a viabilidade técnica da inserção de VEs em microrredes "
+        "com geração solar, evidenciando restrições operacionais na rede de suprimento."
     )
     add_body_p(
         doc,
@@ -377,11 +373,10 @@ def build_document():
         "em topologias multiporta [4, 8, 9] raramente verificam de forma conjunta a conformidade regulatória "
         "no PCC sob a norma internacional IEEE Std 519-2022 [5] — atualizada para recursos baseados em "
         "inversores — e o PRODIST Módulo 8 [6]; (ii) estudos em nível de microrrede [10] geralmente omitem a "
-        "modelagem dinâmica chaveada dos conversores e das malhas de controle sob transitórios rápidos de "
-        "irradiância; e (iii) carecem benchmarks quantitativos diretos entre barramento CC comum e acoplamento "
-        "CA em baixa potência (3,3–7,4 kW) que integrem eficiência elétrica, qualidade da energia e viabilidade "
-        "técnico-econômica sob perfis solarimétricos do Nordeste brasileiro. É exatamente nessa interseção que "
-        "esta pesquisa se posiciona."
+        "modelagem dinâmica dos conversores e das malhas de controle sob transitórios rápidos de irradiância; "
+        "e (iii) carecem benchmarks quantitativos diretos entre barramento CC comum e acoplamento CA em baixa "
+        "potência (3,3–7,4 kW) que integrem eficiência elétrica e qualidade da energia sob perfis solarimétricos "
+        "de Pernambuco. É exatamente nessa interseção que esta pesquisa se posiciona."
     )
 
     # III. OBJETIVO GERAL E ESPECÍFICOS
@@ -389,21 +384,20 @@ def build_document():
     add_labeled_p(
         doc,
         "Objetivo Geral: ",
-        "Modelar, projetar a estratégia de controle coordenado multimodo e avaliar, sob os aspectos de "
-        "eficiência energética, qualidade da energia e viabilidade técnico-econômica, um sistema de conversão "
-        "fotovoltaico em barramento CC comum de baixa potência (3,3–7,4 kW) para recarga de veículos elétricos "
-        "conectado à rede de distribuição, comparando seu desempenho ao da arquitetura convencional de acoplamento CA."
+        "Modelar, projetar a estratégia de controle coordenado e avaliar, sob os aspectos de eficiência "
+        "energética e qualidade da energia, um sistema de conversão fotovoltaico em barramento CC comum de "
+        "baixa potência (3,3–7,4 kW) para recarga de veículos elétricos conectado à rede de distribuição, "
+        "comparando seu desempenho ao da arquitetura convencional de acoplamento CA."
     )
     add_labeled_p(doc, "Objetivos Específicos:", "", space_after=2)
     objetivos = [
-        "a) Realizar revisão sistemática da literatura sobre conversores multiporta em barramento CC comum, estratégias de controle multimodo e requisitos das normas IEEE Std 519-2022 e PRODIST Módulo 8;",
-        "b) Desenvolver a modelagem matemática e computacional dos estágios de potência (conversor CC–CC Boost fotovoltaico, conversor CC–CC bidirecional para o VE e inversor/retificador ponte completa com filtro LCL) integrados em barramento CC comum de 400 V, bem como do modelo baseline em acoplamento CA;",
-        "c) Projetar e sintonizar a estratégia de controle coordenado multimodo (MPPT por Condutância Incremental adaptativo, controle em cascata CC/CV, sincronismo SOGI-PLL, regulação de tensão CC e controle Proporcional-Ressonante com compensação harmônica);",
-        "d) Simular e comparar o desempenho dinâmico e em regime permanente das arquiteturas CC e CA sob perfis de irradiância típicos de Pernambuco/Nordeste e condições de rede ideal e distorcida;",
-        "e) Analisar os ganhos de eficiência global, a conformidade harmônica no PCC, a discretização das malhas no domínio z (visando viabilidade de futura implementação digital) e os indicadores técnico-econômicos resultantes.",
+        "a) Realizar revisão sistemática da literatura sobre conversores multiporta em barramento CC comum, estratégias de controle para integração FV–VE–Rede e requisitos normativos (IEEE Std 519-2022 e PRODIST Módulo 8);",
+        "b) Desenvolver a modelagem matemática e computacional dos estágios de potência integrados em barramento CC comum de 400 V (conversor CC–CC Boost fotovoltaico, conversor CC–CC Buck-Boost para a bateria do VE e inversor/retificador ponte completa com filtro LCL), bem como do modelo baseline em acoplamento CA;",
+        "c) Projetar e sintonizar a estratégia de controle coordenado para os três modos operacionais fundamentais (FV→VE, FV+Rede→VE e FV→VE+Rede), contemplando MPPT, controle CC/CV, sincronismo PLL, regulação do barramento CC e controle de corrente na interface com a rede;",
+        "d) Simular e comparar quantitativamente o desempenho dinâmico e em regime permanente das arquiteturas CC e CA sob perfis de irradiância característicos de Pernambuco, avaliando ganhos de eficiência global, conformidade harmônica no PCC (IEEE Std 519-2022 e PRODIST Módulo 8) e estimativa simplificada de energia poupada.",
     ]
     for obj in objetivos:
-        add_body_p(doc, obj, indent=1.0, space_after=2)
+        add_body_p(doc, obj, indent=1.0, space_after=3)
 
     # IV. METODOLOGIA
     add_section_heading(doc, "IV. METODOLOGIA")
@@ -415,17 +409,17 @@ def build_document():
         "Unidade Acadêmica do Cabo de Santo Agostinho (UACSA/UFRPE). Como critérios de inclusão do objeto de "
         "estudo, adotam-se estações monofásicas de recarga fotovoltaica de baixa potência (3,3–7,4 kW, "
         "220 Vrms / 60 Hz) conectadas à rede de distribuição em baixa tensão; como critérios de exclusão, "
-        "desconsideram-se eletropostos ultrarrápidos comerciais de alta potência, modelagem eletroquímica "
-        "interna de células de lítio e plataformas de faturamento em nuvem."
+        "desconsideram-se eletropostos ultrarrápidos comerciais de alta potência, operação bidirecional "
+        "Vehicle-to-Grid (V2G — reservada a trabalhos futuros), modelagem eletroquímica interna de células "
+        "de lítio e plataformas de faturamento em nuvem."
     )
     add_body_p(
         doc,
         "A modelagem e as simulações serão conduzidas no ambiente MATLAB/Simulink (biblioteca Simscape "
-        "Electrical), escolhido por integrar modelagem de conversores médios e chaveados, controle contínuo e "
-        "discreto, análise espectral FFT (Powergui) e scripts de avaliação técnico-econômica (mantendo "
-        "compatibilidade complementar com PLECS ou PSIM conforme diretriz do orientador). A Figura 1 ilustra "
-        "a arquitetura modular de três portas acopladas ao barramento CC comum (Vdc = 400 V) e sua camada de "
-        "controle coordenado multimodo."
+        "Electrical), escolhido por integrar modelagem de conversores médios e chaveados, sintonia de malhas "
+        "de controle e análise espectral FFT (Powergui), mantendo compatibilidade complementar com PLECS ou "
+        "PSIM conforme diretriz do orientador. A Figura 1 ilustra a arquitetura modular de três portas "
+        "acopladas ao barramento CC comum (Vdc = 400 V) e sua camada de controle coordenado."
     )
 
     # Figura 1
@@ -449,25 +443,25 @@ def build_document():
     rc1.bold = True
     rc2 = p_cap.add_run(
         "Arquitetura proposta de conversão fotovoltaica em barramento CC comum (3,3–7,4 kW) "
-        "e camada de controle coordenado multimodo. Fonte: Elaboração própria."
+        "e camada de controle coordenado nos três modos fundamentais. Fonte: Elaboração própria."
     )
     rc2.font.name = "Arial"
     rc2.font.size = Pt(10)
 
     add_body_p(
         doc,
-        "A camada supervisória coordena quatro modos operacionais: Modo 1 (FV→VE direto em CC, eliminando a "
-        "dupla conversão), Modo 2 (FV+Rede→VE, recarga G2V complementar), Modo 3 (FV→VE+Rede, injeção de "
-        "excedente) e Modo 4 (VE→Rede/V2G opcional em horário de ponta, respeitando limites de estado de carga). "
-        "A construção e análise dos dados ocorrerão mediante quatro experimentos sistemáticos comparando a "
+        "A camada supervisória coordena três modos operacionais essenciais: Modo 1 (FV→VE direto em CC, "
+        "eliminando a dupla conversão), Modo 2 (FV+Rede→VE, recarga G2V complementar quando a geração solar é "
+        "insuficiente) e Modo 3 (FV→VE+Rede ou FV→Rede, injeção do excedente fotovoltaico na rede elétrica). "
+        "A construção e análise dos dados ocorrerão por meio de três experimentos sistemáticos comparando a "
         "arquitetura proposta ao baseline em acoplamento CA sob idênticos parâmetros de perdas: (E1) eficiência "
-        "global e decomposição de perdas de 25% a 100% de carga; (E2) resposta dinâmica sob degraus/rampas de "
-        "irradiância e perfis solarimétricos públicos de Pernambuco (INPE/CRESESB), avaliando eficiência de "
-        "MPPT (meta >= 98%), desvio de Vdc (<= ±5%) e tempo de acomodação (< 100 ms); (E3) análise espectral "
-        "FFT no PCC em rede ideal e distorcida, verificando THDi < 5% (IEEE Std 519-2022 [5]), THDv e fator de "
-        "potência >= 0,98 (PRODIST Módulo 8 [6]); e (E4) discretização das malhas no domínio z (método de "
-        "Tustin, 10–20 kHz) associada à estimativa técnico-econômica anual de energia poupada (kWh/ano) e "
-        "emissões evitadas de CO2."
+        "global e decomposição de perdas em regime permanente (25% a 100% de carga); (E2) resposta dinâmica sob "
+        "degraus/rampas de irradiância e perfis solarimétricos públicos de Pernambuco (INPE/CRESESB), avaliando "
+        "eficiência de MPPT (meta >= 98%), regulação de Vdc (desvio <= ±5%) e suavidade nas transições entre "
+        "modos; e (E3) análise espectral FFT no PCC verificando THDi < 5% (IEEE Std 519-2022 [5]), THDv e fator "
+        "de potência >= 0,98 (PRODIST Módulo 8 [6]), complementada por estimativa simplificada anual da energia "
+        "poupada (kWh/ano) e das emissões evitadas de CO2. Refinamentos como discretização das malhas no domínio "
+        "z poderão ser avaliados como etapa complementar conforme evolução da orientação."
     )
 
     # V. RESULTADOS ESPERADOS
@@ -479,28 +473,28 @@ def build_document():
         "fator de potência igual ou superior a 0,98 e regulação estável do barramento CC mesmo sob variações "
         "bruscas de irradiância. Do ponto de vista científico e de inovação, o projeto oferece uma modelagem "
         "aberta e reprodutível que integra projeto dinâmico de conversores multiporta, conformidade regulatória "
-        "brasileira e avaliação técnico-econômica regional. Sob o aspecto acadêmico, fortalece a Linha L2 do "
-        "PPGESE-UFRPE ao disponibilizar modelos computacionais úteis para futuras validações experimentais em "
-        "bancada. Nos planos econômico, ambiental e social, a pesquisa contribui para reduzir perdas na recarga "
-        "solar de VEs, ampliar a descarbonização da mobilidade e mitigar impactos harmônicos na rede pública "
-        "em regiões de alta irradiação solar como Pernambuco."
+        "brasileira e análise técnico-energética com estimativa simplificada do benefício econômico decorrente "
+        "da energia poupada. Sob o aspecto acadêmico, fortalece a Linha L2 do PPGESE-UFRPE ao disponibilizar "
+        "modelos computacionais úteis para futuras validações experimentais em bancada. Nos planos econômico, "
+        "ambiental e social, a pesquisa contribui para reduzir perdas na recarga solar de VEs, ampliar a "
+        "descarbonização da mobilidade e mitigar impactos harmônicos na rede pública de distribuição."
     )
     add_body_p(
         doc,
         "Como produtos acadêmicos previstos, planeja-se: (i) defesa da Dissertação de Mestrado em até 24 meses; "
-        "(ii) publicação de ao menos um trabalho completo em congresso nacional ou internacional da área "
-        "(como COBEP ou CBA); (iii) submissão de um artigo científico a periódico indexado (Qualis A1–B2 em "
-        "Engenharias IV, como IEEE Access, Energies ou Revista Eletrônica de Potência – SOBRAEP); e (iv) "
-        "disponibilização de repositório aberto contendo os modelos e scripts de simulação documentados."
+        "(ii) submissão de ao menos um artigo científico a periódico indexado da área de Engenharias IV (a ser "
+        "definido em conjunto com o orientador); e (iii) disponibilização de repositório aberto contendo os "
+        "modelos e scripts de simulação documentados para reprodutibilidade científica no PPGESE-UFRPE."
     )
 
-    # VI. CRONOGRAMA
+    # VI. CRONOGRAMA (Com margem real de segurança pós-qualificação e 6 meses finais para consolidação/defesa)
     add_section_heading(doc, "VI. CRONOGRAMA")
     add_body_p(
         doc,
-        "A Tabela 1 apresenta o cronograma estruturado em nove metas ao longo de 24 meses (oito trimestres), "
-        "respeitando os prazos regulamentares do PPGESE-UFRPE: Exame de Qualificação em até 12 meses (T4) e "
-        "Defesa da Dissertação de Mestrado em até 24 meses (T8).",
+        "A Tabela 1 apresenta o cronograma estruturado em oito metas ao longo de 24 meses (oito trimestres), "
+        "respeitando os prazos regulamentares do PPGESE-UFRPE — Exame de Qualificação em até 12 meses (T4) e "
+        "Defesa da Dissertação em até 24 meses (T8) — e incorporando margem de segurança para ajustes "
+        "pós-qualificação e consolidação final.",
         space_after=4
     )
 
@@ -524,12 +518,11 @@ def build_document():
         ["M1. Créditos em disciplinas e revisão sistemática da literatura", "X", "X", "X", "", "", "", "", ""],
         ["M2. Capacitação em MATLAB/Simulink e definição de parâmetros", "X", "X", "", "", "", "", "", ""],
         ["M3. Modelagem dos conversores (Barramento CC e Baseline CA)", "", "X", "X", "", "", "", "", ""],
-        ["M4. Projeto e sintonia do controle coordenado multimodo", "", "", "X", "X", "", "", "", ""],
+        ["M4. Projeto e sintonia do controle coordenado (3 modos)", "", "", "X", "X", "", "", "", ""],
         ["M5. Redação e Exame de Qualificação (até 12 meses)", "", "", "", "X", "", "", "", ""],
-        ["M6. Simulações dinâmicas completas (E1–E3: PE, IEEE 519, PRODIST)", "", "", "", "", "X", "X", "", ""],
-        ["M7. Discretização (domínio z) e análise técnico-econômica (E4)", "", "", "", "", "", "X", "X", ""],
-        ["M8. Submissão de artigos (congresso e periódico Qualis A1–B2)", "", "", "", "", "X", "", "X", "X"],
-        ["M9. Redação final e Defesa da Dissertação (até 24 meses)", "", "", "", "", "", "", "X", "X"],
+        ["M6. Ajustes pós-qualificação e simulações completas (E1–E3)", "", "", "", "", "X", "X", "", ""],
+        ["M7. Consolidação de resultados e submissão de artigo científico", "", "", "", "", "", "X", "X", ""],
+        ["M8. Redação final, revisão e Defesa da Dissertação (até 24 meses)", "", "", "", "", "", "", "X", "X"],
     ]
 
     table = doc.add_table(rows=len(cronograma_rows), cols=9)
@@ -557,7 +550,7 @@ def build_document():
                 run.bold = True
                 run.font.color.rgb = RGBColor(255, 255, 255)
             else:
-                if r_idx in (5, 9):
+                if r_idx in (5, 8):
                     set_cell_shading(cell, "EFF6FF")
                     run.bold = True
                 elif val == "X":
@@ -594,7 +587,6 @@ def build_document():
     doc.save(DOCX_PATH)
     print(f"[OK] DOCX salvo em: {DOCX_PATH}")
 
-    # Gera versão Markdown consolidada para leitura no GitHub
     md_content = f"""# {TITULO}
 
 - **Instituição:** Universidade Federal Rural de Pernambuco (UFRPE) — UACSA — PPGESE
@@ -611,9 +603,11 @@ def build_document():
 
 ---
 
-## I. IDENTIFICAÇÃO E CARACTERIZAÇÃO DO PROBLEMA (JUSTIFICATIVA)
+## DOCUMENTO OFICIAL (ANEXO III)
 
-Consulte o documento oficial formatado no padrão do Anexo III: `Pre_Projeto_PPGESE_UFRPE_2027.docx` / `Pre_Projeto_PPGESE_UFRPE_2027.pdf`.
+Consulte os arquivos formatados no padrão oficial do Edital (até 8 páginas, Arial 12, ABNT numérica):
+- `Pre_Projeto_PPGESE_UFRPE_2027.docx`
+- `Pre_Projeto_PPGESE_UFRPE_2027.pdf`
 
 ## VII. REFERÊNCIAS (ABNT — Formato Numérico)
 
